@@ -1,72 +1,131 @@
+🛡️ CyberSentry
+
 Autonomous Red Team AI Agent & Security Engineering Pipeline
 
-CyberSentry is a fully local, AI-powered security engineering tool designed to scan codebases, triage vulnerabilities, debate remediation strategies, and generate patches without any source code ever leaving your machine.
+CyberSentry is a fully local, AI-powered security engineering tool designed to scan codebases, triage vulnerabilities, debate remediation strategies, and generate patches — without any source code ever leaving your machine.
 
-It features a CLI tool, a sleek Web Dashboard (Mission Console), and a Browser Extension for on-the-fly web application scanning.
+It includes:
 
+💻 CLI Tool
+🌐 Web Dashboard (Mission Console)
+🧩 Browser Extension for live scanning
 🔥 Features
-Multi-Scanner Architecture: Concurrently runs Bandit (for Python context) and Semgrep (for OWASP Top 10 rule-based scans).
-Intelligent Triage Engine: Automatically groups raw findings into root-cause clusters and calculates a 0.0 - 1.0 Risk Score per cluster to highlight critical escalation targets.
-Multi-Agent Remediation Debate:
-🔴 Red Team Agent: Advocates for comprehensive, defense-in-depth architectural overhauls.
-🔵 Blue Team Agent: Advocates for minimal, safe, localized fixes that won't break production.
-📋 Auditor Agent: Evaluates proposals against compliance frameworks (OWASP ASVS).
-⚖️ Judge Agent: Scores all proposals across five dimensions (Security, Safety, Maintainability, Compliance, Effort) and declares a winner.
-Auto-Patching Engine: Generates unified diffs from the winning debate strategy. Uses a strict "dry-run by default" human-in-the-loop approval gate.
-Mission Console Web UI: A beautiful, glassmorphism dashboard built with FastAPI to manage URL scans, interact with the Security-Only Chat Assistant, and monitor local agent activity.
-Browser Extension: A Chrome extension that triggers local passive scans (webscan-lite) with a single click.
+🧠 Multi-Scanner Architecture
+Runs Bandit (Python security analysis)
+Runs Semgrep (OWASP Top 10 rule-based scanning)
+Executes scans concurrently for better performance
+📊 Intelligent Triage Engine
+Groups raw findings into root-cause clusters
+Assigns a Risk Score (0.0 – 1.0)
+Highlights critical vulnerabilities for prioritization
+🤖 Multi-Agent Remediation Debate
+
+CyberSentry simulates a real security team:
+
+🔴 Red Team Agent
+Suggests deep, defense-in-depth architectural fixes
+🔵 Blue Team Agent
+Suggests minimal, production-safe fixes
+📋 Auditor Agent
+Validates solutions using OWASP ASVS compliance
+⚖️ Judge Agent
+Scores solutions on:
+Security
+Safety
+Maintainability
+Compliance
+Effort
+
+👉 Declares the best remediation strategy
+
+🛠️ Auto-Patching Engine
+Generates unified diffs from the winning strategy
+Uses dry-run by default
+Requires human approval before applying changes
+🌐 Mission Console (Web UI)
+
+Built with FastAPI, featuring:
+
+✨ Glassmorphism UI
+🔍 URL Scanner
+💬 Security Chat Assistant
+📡 Live Agent Monitoring
+🧩 Browser Extension
+One-click passive web scanning
+Checks:
+Insecure transport
+Cookie flags
+CSP
+Missing headers
 🚀 Getting Started
 1. Requirements
 Python 3.10+
-Ollama (Must be running locally for the LLM features)
-Chrome / Edge (for the browser extension)
+Ollama (must be running locally)
+Chrome / Edge (for extension)
 2. Installation
 # Clone the repository
-git clone https://github.com/Niteshagarwal01/cybercentry.git
+git clone https://github.com/nishupr/CyberSentry.git
+
 cd cybercentry/cyber_sentry
 
-# Set up the virtual environment
+# Create virtual environment
 python -m venv .venv
-source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
+
+# Activate environment
+# Windows:
+.venv\Scripts\activate
+
+# Mac/Linux:
+source .venv/bin/activate
 
 # Install dependencies
 pip install -e .
 3. Basic Setup
-# Initialize the CyberSentry configuration folder
+# Initialize config
 cs init .
 
-# Verify your environment (Checks for Ollama, models, and scanner binaries)
+# Check environment setup
 cs doctor
 💻 CLI Usage
-The entire CyberSentry pipeline is available through the interactive chat interface:
-
-# Launch interactive agent loop
+# Start interactive agent
 cs chat
-Interactive Commands
-/scan <target>: Run static analysis on a directory or file.
-/findings: View color-coded findings table.
-/triage: Cluster and prioritize raw findings.
-/debate <finding_id>: Spin up the 3-agent deliberation engine for a specific vulnerability.
-/patch <finding_id> [--apply]: Generate a codebase patch based on the debate winner (requires the --apply flag to commit changes to disk).
-/tools: View the LLM's available toolset.
+Commands
+Command	Description
+/scan <target>	Scan file/directory
+/findings	View vulnerabilities
+/triage	Cluster & prioritize
+/debate <id>	Run multi-agent debate
+/patch <id> [--apply]	Generate/apply fix
+/tools	View available tools
 🌐 Mission Console (Web UI)
-To launch the Web Dashboard:
-
 cs ui --port 8081
-Open http://localhost:8081 in your browser.
 
-URL Scanner: Check live web targets for insecure transport, cookie flags, CSP, and missing headers.
-Security Chat: Ask the specialized neural assistant about vulnerability root causes and modern exploit techniques.
-Agent Console: Bridge your CLI filesystem agent to the web UI.
-🧩 Browser Extension
-Open Chrome and navigate to chrome://extensions.
-Enable Developer mode (top right corner).
-Click Load unpacked and select the chrome_extension folder.
-With cs ui running in the background, click the extension icon on any page you're authorized to test and click Scan This Page.
+Open in browser:
+
+http://localhost:8081
+Features:
+🔍 URL Scanner
+💬 Security Chat
+🧠 Agent Console
+🧩 Browser Extension Setup
+Open chrome://extensions
+Enable Developer Mode
+Click Load Unpacked
+Select chrome_extension folder
+
+👉 Click extension → Scan This Page
+
 🛡️ Privacy First
-CyberSentry executes 100% locally.
+✅ 100% local execution
+❌ No external API keys required
+❌ No data sent to cloud
+🤖 Powered by Qwen 2.5 Coder via Ollama
+⭐ Why CyberSentry?
 
-No API keys required for external LLMs.
-No source code or findings are sent to the cloud.
-Powered by Qwen 2.5 Coder via Ollama.
-Stay secure.
+Because modern security needs:
+
+Automation ⚡
+Intelligence 🧠
+Privacy 🔒
+
+CyberSentry delivers all three — locally.
